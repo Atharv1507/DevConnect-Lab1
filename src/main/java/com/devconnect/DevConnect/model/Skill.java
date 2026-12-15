@@ -18,4 +18,25 @@ public class Skill {
 
     public Skill() {}
 
+    public Skill(String name , String category){
+        this.name=name;
+        this.category=category;
+    }
+    //getters and setters
+    public Long getId(){
+        return id;
+    }
+
+    public String getName(){
+        return name;
+    }
+    public void setName(String name){
+        this.name=name;
+    }
+    public String getCategory(){
+        return category;
+    }
+    public void setCategory(String category){
+        this.category=category;
+    }
 }
