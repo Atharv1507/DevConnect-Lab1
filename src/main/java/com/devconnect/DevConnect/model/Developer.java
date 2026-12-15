@@ -3,7 +3,6 @@ package com.devconnect.DevConnect.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -147,24 +146,27 @@ public class Developer {
 
     // Is this method safe?
     public void setSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        }
+        if (skills == null || skills == this.skills) return;  // null = unchanged; same list = nothing to do
+        this.skills.clear();
+        addSkills(skills);
     }
 
     public void addSkill(Skill skill) {
-        if (skills == null) {
-            skills = new ArrayList<>();
+        if(skill ==null||this.skills.contains(skill))return ;
+        if (skills != null) {
+            this.skills.add(skill);
         }
-        this.skills.add(skill);
+        return;
+
     }
 
     public void addSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        } else {
-            this.skills.addAll(skills);
+        if (skills != null) {
+            for(Skill skill : skills){
+                addSkill(skill);
+            }    
         }
+        return;
     }
 
     public String getLinkedInURL() {
