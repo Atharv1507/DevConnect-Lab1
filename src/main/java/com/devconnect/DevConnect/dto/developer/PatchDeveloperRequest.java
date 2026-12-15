@@ -15,11 +15,11 @@ public class PatchDeveloperRequest {
 
 
     @Email(message = "Email must be a valid email address")
-    @Size(max=100, message = "Email must not exceed 100 characters")
+    @Size(min = 1, max = 100, message = "Email must be between 1 and 100 characters")
     private String email;
 
 
-    @Size(max = 1000, message = "Bio must not exceed 1000 characters")
+    @Size(min = 1, max = 1000, message = "Bio must be between 1 and 1000 characters")
     private String bio;
 
 
